@@ -47,7 +47,7 @@ return {
     },
   },
 
-  -- LSP Configuration
+  -- LSP Configuration (nvim 0.11+ native API)
   {
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
@@ -57,7 +57,6 @@ return {
       "hrsh7th/cmp-nvim-lsp",
     },
     config = function()
-      local lspconfig = require("lspconfig")
       local cmp_lsp = require("cmp_nvim_lsp")
 
       local capabilities = vim.tbl_deep_extend(
@@ -67,32 +66,31 @@ return {
         cmp_lsp.default_capabilities()
       )
 
-      local on_attach = function(_, bufnr)
-        local opts = function(desc)
-          return { buffer = bufnr, desc = desc }
-        end
-        local map = vim.keymap.set
+      -- Keymaps on LSP attach
+      vim.api.nvim_create_autocmd("LspAttach", {
+        group = vim.api.nvim_create_augroup("lsp-keymaps", { clear = true }),
+        callback = function(event)
+          local opts = function(desc)
+            return { buffer = event.buf, desc = desc }
+          end
+          local map = vim.keymap.set
 
-        map("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
-        map("n", "gD", vim.lsp.buf.declaration, opts("Go to declaration"))
-        map("n", "gi", vim.lsp.buf.implementation, opts("Go to implementation"))
-        map("n", "gr", vim.lsp.buf.references, opts("Show references"))
-        map("n", "K", vim.lsp.buf.hover, opts("Hover documentation"))
-        map("n", "<leader>la", vim.lsp.buf.code_action, opts("Code action"))
-        map("n", "<leader>lr", vim.lsp.buf.rename, opts("Rename symbol"))
-        map("n", "<leader>ls", vim.lsp.buf.signature_help, opts("Signature help"))
-        map("n", "<leader>lf", function()
-          vim.lsp.buf.format({ async = true })
-        end, opts("Format"))
-        map("n", "[d", vim.diagnostic.goto_prev, opts("Previous diagnostic"))
-        map("n", "]d", vim.diagnostic.goto_next, opts("Next diagnostic"))
-        map("n", "<leader>ld", vim.diagnostic.open_float, opts("Line diagnostics"))
-      end
-
-      local default_config = {
-        on_attach = on_attach,
-        capabilities = capabilities,
-      }
+          map("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
+          map("n", "gD", vim.lsp.buf.declaration, opts("Go to declaration"))
+          map("n", "gi", vim.lsp.buf.implementation, opts("Go to implementation"))
+          map("n", "gr", vim.lsp.buf.references, opts("Show references"))
+          map("n", "K", vim.lsp.buf.hover, opts("Hover documentation"))
+          map("n", "<leader>la", vim.lsp.buf.code_action, opts("Code action"))
+          map("n", "<leader>lr", vim.lsp.buf.rename, opts("Rename symbol"))
+          map("n", "<leader>ls", vim.lsp.buf.signature_help, opts("Signature help"))
+          map("n", "<leader>lf", function()
+            vim.lsp.buf.format({ async = true })
+          end, opts("Format"))
+          map("n", "[d", vim.diagnostic.goto_prev, opts("Previous diagnostic"))
+          map("n", "]d", vim.diagnostic.goto_next, opts("Next diagnostic"))
+          map("n", "<leader>ld", vim.diagnostic.open_float, opts("Line diagnostics"))
+        end,
+      })
 
       -- Servers with default config
       local servers = {
@@ -118,12 +116,16 @@ return {
         "yamlls",
       }
 
+      -- Configure each server using vim.lsp.config (nvim 0.11+)
       for _, server in ipairs(servers) do
-        lspconfig[server].setup(default_config)
+        vim.lsp.config(server, {
+          capabilities = capabilities,
+        })
       end
 
       -- lua_ls with neovim-specific settings
-      lspconfig.lua_ls.setup(vim.tbl_deep_extend("force", default_config, {
+      vim.lsp.config("lua_ls", {
+        capabilities = capabilities,
         settings = {
           Lua = {
             diagnostics = { globals = { "vim" } },
@@ -134,7 +136,11 @@ return {
             telemetry = { enable = false },
           },
         },
-      }))
+      })
+
+      -- Enable all configured servers
+      vim.lsp.enable(servers)
+      vim.lsp.enable("lua_ls")
 
       -- Diagnostic appearance
       vim.diagnostic.config({
@@ -148,11 +154,6 @@ return {
           source = true,
         },
       })
-
-      -- Rounded borders for hover/signature help
-      vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
-      vim.lsp.handlers["textDocument/signatureHelp"] =
-        vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
     end,
   },
 }

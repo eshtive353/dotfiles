@@ -420,22 +420,22 @@ All tools below are installed via the Brewfile.
 | `cat` | [bat](https://github.com/sharkdp/bat) | `cat` | Syntax highlighting, line numbers, git integration |
 | `du` | [dust](https://github.com/bootandy/dust) | `du` | Intuitive disk usage with visual bars |
 | `df` | [duf](https://github.com/muesli/duf) | `df` | Disk free with colored table output |
-| `find` | [fd](https://github.com/sharkdp/fd) | `fd` | Simpler syntax, respects .gitignore, fast |
-| `grep` | [ripgrep](https://github.com/BurntSushi/ripgrep) | `rg` | Fast regex search, respects .gitignore |
+| `find` | [fd](https://github.com/sharkdp/fd) | `find`, `fd` | Simpler syntax, respects .gitignore, fast |
+| `grep` | [ripgrep](https://github.com/BurntSushi/ripgrep) | `grep`, `rg` | Fast regex search, respects .gitignore |
 | `cd` | [zoxide](https://github.com/ajeetdsouza/zoxide) | `cd` (via `z`) | Frecency-based directory jumping |
 | `curl` | [curlie](https://github.com/rs/curlie) | `curl` | curl with httpie-like formatting |
 | `ps` | [procs](https://github.com/dalance/procs) | `ps` | Colored, searchable process viewer |
 | `history` | [mcfly](https://github.com/cantino/mcfly) | Ctrl-R | AI-powered shell history search |
 | `diff` | [delta](https://github.com/dandavison/delta) | git pager | Syntax-highlighted git diffs, side-by-side |
-| `top` | [bottom](https://github.com/ClementTsang/bottom) | `btm` | Graphical system monitor |
-| `sed` | [sd](https://github.com/chmln/sd) | `sd` | Simpler find-and-replace syntax |
-| `man` | [tldr](https://github.com/tldr-pages/tlrc) | `tldr` | Community-maintained simplified man pages |
+| `top` | [bottom](https://github.com/ClementTsang/bottom) | `top`, `btm` | Graphical system monitor |
+| `sed` | [sd](https://github.com/chmln/sd) | `sed`, `sd` | Simpler find-and-replace syntax |
+| `man` | [tldr](https://github.com/tldr-pages/tlrc) | `man`, `tldr` | Community-maintained simplified man pages |
 | `git` (UI) | [lazygit](https://github.com/jesseduffield/lazygit) | `lazygit` | Full terminal UI for git |
 | `ls` (alt) | [eza](https://github.com/eza-community/eza) | — | Modern exa fork with git integration |
-| `ping` | [gping](https://github.com/orf/gping) | `gping` | Ping with real-time graph |
+| `ping` | [gping](https://github.com/orf/gping) | `ping`, `gping` | Ping with real-time graph |
 | `time` | [hyperfine](https://github.com/sharkdp/hyperfine) | `hyperfine` | Benchmarking with warmup, statistics |
-| `dig` | [doggo](https://github.com/mr-karan/doggo) | `doggo` | Modern DNS client with colors |
-| `httpie` | [xh](https://github.com/ducaale/xh) | `xh` | Fast HTTP client (httpie-compatible) |
+| `dig` | [doggo](https://github.com/mr-karan/doggo) | `dig`, `doggo` | Modern DNS client with colors |
+| `httpie` | [xh](https://github.com/ducaale/xh) | `http`, `https`, `xh` | Fast HTTP client (httpie-compatible) |
 | fuzzy find | [fzf](https://github.com/junegunn/fzf) | Ctrl-R, Ctrl-T | General-purpose fuzzy finder |
 | file browse | [broot](https://github.com/Canop/broot) | `br` | Interactive tree explorer |
 
@@ -454,6 +454,15 @@ alias cd="z"
 alias curl="curlie"
 alias ps="procs"
 alias cat="bat"
+alias find="fd"
+alias grep="rg"
+alias sed="sd"
+alias dig="doggo"
+alias ping="gping"
+alias top="btm"
+alias man="tldr"
+alias http="xh"
+alias https="xh --https"
 ```
 
 ### Tool Highlights
@@ -561,7 +570,6 @@ These are installed via the Brewfile casks:
 
 - **Alfred** — Spotlight replacement / productivity launcher
 - **1Password CLI** — `op` command for secrets management
-- **Rancher Desktop** — Docker & Kubernetes on macOS
 - **Visual Studio Code** — Secondary editor
 
 ### Additional apps to install manually:

@@ -46,7 +46,7 @@ fi
 
 # ─── 3. Brew Bundle ──────────────────────────────────────────────────────────
 info "Installing packages from Brewfile..."
-brew bundle --file="$DOTFILES_DIR/Brewfile" --no-lock
+brew bundle install --file="$DOTFILES_DIR/Brewfile"
 
 # ─── 4. Oh My Zsh ────────────────────────────────────────────────────────────
 info "Checking Oh My Zsh..."

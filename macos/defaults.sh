@@ -41,8 +41,11 @@ defaults write com.apple.screencapture type -string "png"
 defaults write com.apple.screencapture disable-shadow -bool true
 
 # ─── Safari (development features) ───────────────────────────────────────────
-defaults write com.apple.Safari IncludeDevelopMenu -bool true
-defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool true
+# Note: On modern macOS, Safari preferences live in a sandboxed container.
+# These writes may fail silently — enable the Develop menu manually via
+# Safari > Settings > Advanced > "Show features for web developers".
+defaults write com.apple.Safari IncludeDevelopMenu -bool true 2>/dev/null || true
+defaults write com.apple.Safari WebKitDeveloperExtrasEnabledPreferenceKey -bool true 2>/dev/null || true
 
 # ─── Activity Monitor ────────────────────────────────────────────────────────
 defaults write com.apple.ActivityMonitor ShowCategory -int 0  # Show all processes

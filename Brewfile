@@ -61,7 +61,7 @@ brew "helm"             # Kubernetes package manager
 # ─── Casks (GUI Applications) ────────────────────────────────────────────────
 cask "iterm2"
 cask "visual-studio-code"
-cask "rancher"          # Docker & Kubernetes
+# cask "rancher"        # Docker & Kubernetes (uncomment if needed)
 cask "google-cloud-sdk"
 cask "1password-cli"
 cask "alfred"
