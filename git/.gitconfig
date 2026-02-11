@@ -1,0 +1,102 @@
+[user]
+	name = Eric Shtivelberg
+
+[include]
+	# Local overrides: work email, signing keys, etc.
+	# Copy git/.gitconfig.local.example to ~/.gitconfig.local
+	path = ~/.gitconfig.local
+
+[push]
+	autoSetupRemote = true
+	default = current
+
+[color]
+	diff = auto
+	status = auto
+	branch = auto
+
+[core]
+	editor = nvim
+	pager = delta
+	excludesfile = ~/.gitignore
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	side-by-side = true
+	line-numbers = true
+
+[merge]
+	tool = vimdiff
+	mergeoptions = --ff-only
+	ff = true
+
+[mergetool]
+	keepBackup = false
+
+[log]
+	decorate = short
+	abbrevCommit = true
+
+[alias]
+	# Status & logs
+	gr  = reflog --date=iso
+	ga  = log --graph --branches --tags --remotes --decorate
+	gas = log --graph --all --decorate
+	lg  = log --graph
+	one = log --oneline
+	st  = status -sb
+
+	# Branching & checkout
+	b   = branch
+	co  = checkout
+	m   = checkout master
+
+	# Commits
+	ci  = commit --verbose
+	cim = commit --verbose --amend
+	ca  = commit --verbose --amend --reuse-message=HEAD
+
+	# Staging
+	al  = add -A :/
+	ul  = add -u :/
+
+	# Pull & rebase
+	pr  = pull --rebase
+	p   = pull
+	r   = !git rebase -i $(git merge-base HEAD origin/master)
+	rmain = !git rebase -i $(git merge-base HEAD origin/main)
+	rdev  = !git rebase -i $(git merge-base HEAD origin/development)
+
+	# WIP workflow (timestamped work-in-progress commits)
+	wip  = !git add -u && git commit -m `date +wip:%c|tr ' ' '_'`
+	pwip = !git add -u && git commit -m `date +wip:%c|tr ' ' '_'` && git push && git rev-parse HEAD
+
+	# Diff
+	wd    = diff --word-diff --word-diff-regex=.
+	diffo = !git diff origin/$(git rev-parse --abbrev-ref HEAD)..HEAD
+
+	# Utilities
+	vim  = !vim -p $(git ls-files -m)
+	pull = pull --rebase
+
+[diff]
+	tool = vimdiff
+	colorMoved = default
+
+[difftool]
+	prompt = false
+
+[rerere]
+	enabled = true
+
+[rebase]
+	autosquash = true
+
+[pager]
+	branch = false
+
+[pull]
+	rebase = false

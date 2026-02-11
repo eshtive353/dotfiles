@@ -1,0 +1,12 @@
+# Local git configuration — NOT tracked in dotfiles repo.
+# Copy this to ~/.gitconfig.local and fill in your details.
+
+[user]
+	email = your.email@company.com
+	# signingkey = YOUR_GPG_KEY
+
+# [commit]
+#   gpgsign = true
+
+# [url "git@github.com:your-org/"]
+#   insteadOf = https://github.com/your-org/

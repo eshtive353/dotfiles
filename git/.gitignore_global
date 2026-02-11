@@ -1,0 +1,45 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/settings.json
+.vim/spell/*
+
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.egg-info/
+dist/
+*.egg
+
+# Build artifacts
+/build/*
+/build~/*
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.lock.hcl
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Claude Code
+.claude/
+
+# Temporary
+tmp/
+*.tmp
+.nfs*
+.local
